@@ -40,6 +40,15 @@ python Projeto.Py
 
 O programa funciona pelo terminal e solicita os dados dos times e das partidas de forma interativa.
 
+## Exemplo de classificação
+
+| Equipe | Pontos nas cinco partidas | Total | Vitórias | Aproveitamento |
+| --- | --- | ---: | ---: | ---: |
+| Azul | 3, 1, 3, 0, 3 | 10 | 3 | 66,67% |
+| Verde | 1, 1, 3, 0, 1 | 6 | 1 | 40,00% |
+
+Em [Projeto.Py](Projeto.Py), o aproveitamento divide a pontuação pelos 15 pontos possíveis. Empates na classificação mantêm a ordem de cadastro. O programa só indica campeão e vice com duas ou mais equipes.
+
 ## 🎯 Objetivo do projeto
 
 Praticar lógica de programação e estruturas de dados em Python por meio de um sistema simples de análise de resultados esportivos.
