@@ -10,7 +10,7 @@ while True:
         print('Digite S ou N.')
         continue
     else:
-      while valido == False:
+      while not valido:
         nometime = input("\nDigite o nome do time: ")
         nometime = nometime.strip()
         if nometime != '':
@@ -22,7 +22,6 @@ while True:
                     "aproveitamento" : 0.0
                     }
             qtd += 1
-            ponto = tuple()
             pontoT = list()
             soma = 0
             qtdvit = 0
@@ -32,19 +31,12 @@ while True:
                     if pon.strip() not in ('0', '1', '3'):
                         print('Use 0 para derrota, 1 para empate ou 3 para vitória.')
                         continue
-                    if pon.strip() in ('0', '1', '3'):
-                        intpon = int(pon)
-                        if intpon == 3:
-                            pontoT.append(intpon)
-                            soma += intpon
-                            qtdvit += 1
-                            break
-                        if intpon == 1 or intpon == 0:
-                            pontoT.append(intpon)
-                            soma += intpon
-
-                            break
-
+                    pontos = int(pon)
+                    pontoT.append(pontos)
+                    soma += pontos
+                    if pontos == 3:
+                        qtdvit += 1
+                    break
             ponto = tuple(pontoT)
             dic["pontos_partidas"] =  ponto
             dic["total"] = soma
