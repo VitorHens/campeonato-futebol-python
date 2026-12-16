@@ -3,11 +3,12 @@ qtd = 0
 
 while True:
     valido = False
-    r = input("Deseja começar o programa? S = Sim N - Não ")
+    r = input("Deseja começar o programa? S = Sim N - Não ").strip().upper()
     if r == 'N':
         break
     elif r != 'S':
-        print("\n")
+        print('Digite S ou N.')
+        continue
     else:
       while valido == False:
         nometime = input("\nDigite o nome do time: ")
@@ -28,7 +29,10 @@ while True:
             for cont in range(0,5):
                 while True:
                     pon = input(f"\nDigite os pontos da {cont + 1}° partida: ")
-                    if pon.isdigit() == True:
+                    if pon.strip() not in ('0', '1', '3'):
+                        print('Use 0 para derrota, 1 para empate ou 3 para vitória.')
+                        continue
+                    if pon.strip() in ('0', '1', '3'):
                         intpon = int(pon)
                         if intpon == 3:
                             pontoT.append(intpon)
@@ -47,38 +51,14 @@ while True:
             dic["vitorias"] = qtdvit
             dic["aproveitamento"] = (soma / 15) * 100
             times.append(dic)
-    maisvit = 0
-    Campeao = 0
-    ViceCampeao = 0
-    menor = 0
-    contvit = 0
-    contCampeao = 0
-    contViceCampeao = 0
-    contMenor = 0
-    for cont in range (0, qtd ):
-        if cont == 0:
-            maisvit = times[cont]['vitorias']
-            contvit = 0
-        elif times[cont]['vitorias'] > maisvit:
-            maisvit = times[cont]['vitorias']
-            contvit = cont
-        if cont == 0:
-            Campeao = times[cont]['total']
-            contCampeao = cont
-            menor = times[cont]['total']
-            contMenor = cont
-        elif times[cont]['total'] > Campeao:
-            ViceCampeao = Campeao
-            contViceCampeao = contCampeao
-            Campeao = times[cont]['total']
-            contCampeao = cont
-        elif times[cont]['total'] > ViceCampeao:
-            ViceCampeao = times[cont]['total']
-            contViceCampeao = cont
-        if times[cont]['total'] < menor:
-            menor = times[cont]['total']
-            contMenor = cont
-if qtd > 1:
+if qtd:
+    # Empates em pontos mantêm a ordem de cadastro.
+    classificacao = sorted(range(qtd), key=lambda i: times[i]['total'], reverse=True)
+    contCampeao = classificacao[0]
+    contMenor = min(range(qtd), key=lambda i: times[i]['total'])
+    contvit = max(range(qtd), key=lambda i: times[i]['vitorias'])
+    if qtd > 1:
+        contViceCampeao = classificacao[1]
     print("=" * 120)
     print("Tabela de Resultados")
     print("=" * 120)
@@ -90,7 +70,10 @@ if qtd > 1:
         print('Aproveitamento: {:.2f}%'.format(time['aproveitamento']))
         print("")
     print("=" * 120)
-    print ("Campeão:", times[contCampeao]['nome'] ,"|| Vice Campeão:", times[contViceCampeao]['nome'])
+    if qtd > 1:
+        print("Campeão:", times[contCampeao]['nome'], "|| Vice-campeão:", times[contViceCampeao]['nome'])
+    else:
+        print("Cadastre pelo menos dois times para definir campeão e vice.")
     print("=" * 120)
     print ("Time com Mais Vitórias:", times[contvit]['nome'])
     print("=" * 120)
